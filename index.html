@@ -16,246 +16,48 @@ a:focus-visible{outline:2px dotted black}
 <nav hidden><a href="/passengers/">Passengers</a><a href="https://www.behance.net/passengers_studio" target="_blank" rel="noopener">Behance</a><a href="https://t.me/mdasanek" target="_blank" rel="noopener">Telegram</a></nav>
 <script>
 'use strict';
-const sprites={
- "bus": [
-  "................................................",
-  "...#########################################....",
-  ".#############################################..",
-  "###############################################.",
-  "##.....#......#......#.......#.....#.......####.",
-  "##.....#......#......#.......#.....#........###.",
-  "##.....#......#......#.......#.....#........####",
-  "##.....#......#......#.......#.....#........####",
-  "##.....#......#......#.......#.....#........####",
-  "##.....#......#......#.......#.....###......####",
-  "################################################",
-  "###############################.###.############",
-  "##............................#.###.############",
-  "###############################.###.########...#",
-  "###############################.###.############",
-  "#...########################################....",
-  "..##.#######.######################.#######.###.",
-  ".....##...##........................##...##.....",
-  ".....#######........................#######.....",
-  "......#####..........................#####......"
- ],
- "open": [
-  "................................................",
-  "...#########################################....",
-  ".#############################################..",
-  "###############################################.",
-  "##.....#......#......#.......#.....#.......####.",
-  "##.....#......#......#.......#.....#........###.",
-  "##.....#......#......#.......#.....#........####",
-  "##.....#......#......#.......#.....#........####",
-  "##.....#......#......#.......#.....#........####",
-  "##.....#......#......#.......#.....###......####",
-  "##############################.....#############",
-  "##############################.....#############",
-  "##...........................#.....#############",
-  "##################################.#########...#",
-  "##############################.....#############",
-  "#...##########################.#############....",
-  "..##.#######.######################.#######.###.",
-  ".....##...##........................##...##.....",
-  ".....#######........................#######.....",
-  "......#####..........................#####......"
- ],
- "granny": [
-  ".....###........",
-  "....#####.......",
-  "....######......",
-  ".....#####......",
-  "......###.#.....",
-  "......##.#......",
-  "......#####.....",
-  ".......###......",
-  "......#####.....",
-  ".....#######....",
-  ".....####.###...",
-  "....#####..###..",
-  "....######..###.",
-  "....#.####...##.",
-  "...##.####....#.",
-  "...########...#.",
-  "..#########...#.",
-  "..##########..#.",
-  "..##########..#.",
-  "....##..##....#.",
-  "....##..##....#.",
-  "....##..##....#.",
-  "....###.###...#.",
-  "....###.###...#."
- ],
- "police": [
-  ".....######.....",
-  "....#####.##....",
-  "...##########...",
-  ".....######.....",
-  "......#####.....",
-  "......###..#....",
-  "......#####.....",
-  ".......###......",
-  ".....#######....",
-  "....#########...",
-  "...######.####..",
-  "...###.####.##..",
-  "...###.####.##..",
-  "...###.####.##..",
-  "....##########..",
-  "......##..###...",
-  "......######....",
-  "......###.##....",
-  ".....###..##....",
-  ".....##...###...",
-  ".....##....##...",
-  ".....##....##...",
-  ".....###...###..",
-  ".....####..####."
- ],
- "drone": [
-  "................................",
-  "................................",
-  "###########..........###########",
-  "....###..................###....",
-  "....###....##########....###....",
-  "....########################....",
-  ".........###..####..###.........",
-  ".........##############.........",
-  "............########............",
-  "..............####..............",
-  "..............#..#..............",
-  "..............####.............."
- ],
- "flap": [
-  "................................",
-  ".###........................###.",
-  "....######............######....",
-  "....###..................###....",
-  "....###....##########....###....",
-  "....########################....",
-  ".........###..####..###.........",
-  ".........##############.........",
-  "............########............",
-  "..............####..............",
-  "..............#..#..............",
-  "..............####.............."
- ],
- "bag": [
-  "......#####.....",
-  ".....#######....",
-  ".....########...",
-  ".....#######....",
-  ".....####.##....",
-  "......######....",
-  "......#####.....",
-  ".......###......",
-  ".....#######....",
-  "....#########...",
-  "...####.######..",
-  "...####.###.##..",
-  "..#####.###.##..",
-  "..#.##.####.##..",
-  "..#.##.####.##..",
-  "...###.####.....",
-  ".....#######....",
-  ".....###.###....",
-  ".....##..###....",
-  ".....##...##....",
-  ".....##...##....",
-  ".....##...##....",
-  ".....###..###...",
-  ".....####.####.."
- ],
- "cap": [
-  "......####......",
-  ".....######.....",
-  ".....########...",
-  "....#########...",
-  "......##.##.....",
-  "......#####.....",
-  "......#####.....",
-  ".......###......",
-  "......#####.....",
-  ".....#######....",
-  "..#.#########...",
-  "..###########...",
-  "...####.###.##..",
-  ".....##.###.##..",
-  ".....######.##..",
-  ".....######.....",
-  ".....#######....",
-  ".....###.###....",
-  ".....##..###....",
-  ".....##...##....",
-  "....##....##....",
-  "....##....##....",
-  "....###...###...",
-  "....####..####.."
- ],
- "road": [
-  "################################",
-  "################################",
-  "................................",
-  "..............###.............#.",
-  "....###.........................",
-  "........................####...."
- ],
- "stop": [
-  "##########",
-  "#........#",
-  "#..####..#",
-  "#..#..#..#",
-  "#..####..#",
-  "#..####..#",
-  "#..#..#..#",
-  "#........#",
-  "##########",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "....##....",
-  "..######.."
- ],
- "worker": [
-  "......####......",
-  ".....##.###.....",
-  "....###.####....",
-  "....###.####....",
-  "...###########..",
-  ".....#####......",
-  ".....######.....",
-  "......####......",
-  "....########....",
-  "...##.#..#.##...",
-  "...##.#..#.##...",
-  "...##.####.##...",
-  "...##......##...",
-  "...##########...",
-  "...##.####.##...",
-  "..####.##.####..",
-  "..#..#######.#..",
-  "..#######.####..",
-  "..#######.####..",
-  "..#######.####..",
-  ".....###..###...",
-  ".....###..###...",
-  ".....####.####..",
-  ".....####.####.."
- ]
-};
+// Original 1x PNGs. p = anchor X/Y, then optional collision rectangle.
+const sprites={"bus-run":{"p":[30,26,3,3,53,20],"fps":8,"frames":["iVBORw0KGgoAAAANSUhEUgAAADwAAAAaCAYAAADrCT9ZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAANxJREFUeAHtmIEOgyAMRO8W/v+XWUbCgqSMVl2A4ktMtEbtWVoKwGZQsEWsDzU3PAitYcvgUWwJ6xPvgjNJb8RRcE/8qPtn7OWRbC/4hRBy2LNgkR0El1HmThFOefwMaYccqjgx5xzcanmvtsKcVfC/YCgvMAc5kppAmAMWsA5WcXUA07OhNjhC0uO6tRTZTvBnSOfcuLIZcLbgWb5zS8r1cthSKEbVAFNFt24ArLAl9MvH7+KBaKwfBVao5k0fpXm4F8XWTxnVuFh8vC2io7s0tY9aR2PvRROg8vEN8gU0JY93mIIAAAAASUVORK5CYII=","iVBORw0KGgoAAAANSUhEUgAAADwAAAAaCAYAAADrCT9ZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAMxJREFUeAHtmIsKgCAMRbfw/3/ZQCiWzNrspVcPBDXJdlmbOqIJNqzYIvUPWwYQhOZwyYAoVsL5DbrgjaQ30lHwlfi/xmvs8kq2hXBhUnIYWbDKCIJllHmkCKc8nr80IIcqztTmGlza8t7dCnOrgt+Cg3ygNtgiaQmEO2CB+sErLg9gejfkBiA0PdBbS5XhBMvjodYM8BSPGuLJfJ7vmguc9zz8VYfkTpU+9bGmAdDD2l3ycV+H0XtbO5bcezOHn8Lso9XReDVRA5h8XAGe7TQbxkAN2QAAAABJRU5ErkJggg=="]},
+"bus-door-open":{"p":[30,26,3,3,53,20],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAADwAAAAaCAYAAADrCT9ZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAANZJREFUeAHtmA0PhCAIhnlv/v+/7O3abB4Tg8oy6NnanF+BAipEwUCjLtPzgabBg6IcSBUela0BL8ymMAx9LbKjDMiGCe5u1/bP7FvqPuQXUMNSPCvcJILC9S4j0g4vfvyatEP+ojhozkvHsHM4nEmnqmxZ1ZEMtbhEfuEbmEtlJB9+jyX3/Hy4mPWRZMDegHe5O229h7U+PioWaBdSLaM1AXBFSuiokj0Z14sHSHg/Gn50FjwhIdGTVxyfhIl6A9ERYBZUWUsJ7WrfiVrGM4LCE66kq4xfQDMvJu+6GjMAAAAASUVORK5CYII="]},
+"granny":{"p":[6,17,3,2,5,14],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFNJREFUeAGlkFEOACAIQqH739k+qw3IFl9OxacSp2qLCSGaZmsaqdhVYdEqEZQRN4NsSoYryX2JLpfeKmvdo5nQSKTO0YeGmOKmS5WJ8b1Sm/JMmO0uFBDA8Pz3AAAAAElFTkSuQmCC"]},
+"police":{"p":[6,19,3,2,6,16],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAwAAAATCAYAAACk9eypAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFtJREFUeAGtUVsOwCAIa7n/nd2XH1LGaCaJiZK+BEJrFT3KpQEfWA7BB6mKtA+QhAJ9rZFFAtJx4Ffj/pSiU0MRyZ5SNOplz/n0m5hs2dq01G/CtueUkInytiM9z6cUFQLwkM0AAAAASUVORK5CYII="]},
+"drone":{"p":[16,6,8,4,16,6],"fps":12,"frames":["iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAYAAAADFL+5AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFxJREFUeAHlk0kKACAMA1Pw/1+uHj3YxrjgwQFBEeJQW+B3rC2HhpF7Kc9IAHtsljCzYD0oY1qcVeAGFh4SRiX0IFj6whUBhWMCPUzmVONSPNhLqFOQSTzBsSlRAQ2LEAn/Q8V8AAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAYAAAADFL+5AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAF9JREFUeAHlk8sKACEIRa8w///Ld2Y1tND09qBFB4KKtIMocDv2LTp3O2H2GRFTlSvneNDHhMRDcWoFVmDhoQOdmKh3vLc1m6KAwjKBlkxm9xT9MNhLZFOgSByBmJR4AZ4gEQlT/RTZAAAAAElFTkSuQmCC"]},
+"bus-stop":{"p":[5,26],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAoAAAAaCAYAAACO5M0mAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAEpJREFUeAHtksEOADAEQ1vZ//+ynZbIZtjOehJeCUEAiqIqoI7ExBXIBtEWrbKO8DoSgeSSd02lrYmHO3oTDrOgqAYb/Afty2vETF8cDCq6zIbqAAAAAElFTkSuQmCC"]},
+"road-tile":{"p":[0,0],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAACAAAAAGCAYAAACij5zfAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAADJJREFUeAHt0DEKADAIQ9Gf+x86XaVLIVQnH7gIIRABZuVcLsmi+1GIAd0l/tWZzvx0AI+pCP1JvRaBAAAAAElFTkSuQmCC"]},
+"passenger-backpack":{"p":[6,17,3,2,6,14],"fps":8,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFlJREFUeAGVkcERACEIAw3998z9bhRYQX7ghkxEK5eHXtgUcOKMHqBPgjV0LMESfs6gAXywBrBI1YVOC2wbaKIkB2+tGgFeOsKKs1toVSKD7c/fSqF9eoe/Pm7NEBvEJPrGAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFRJREFUeAGVkkESACAIAsP//9mulRLYjVpgHMOqJx8NKhq4cMEeiC6GZTa2YAuPZ4ABX2wQGMylhi4BcVzAcbKGlFXCQDctQ5XB+hrffcQkXRnapg2/dAweoUctRwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFlJREFUeAGVkbERACAIAw3776ydh8IL0iEfuRCNWPPqhU0CB85oAH0QjObGFEzhbw9qwAdrAItUlenwgbkHdZS0YZarCgEm7eH0glbAT1+Yrp9RcAJRO4ddC/CqExVrKdlyAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFVJREFUeAGVkUESADAEA8X0/1/Wc5EKN9NNJcBqRepBmwYunLMH0heBiRNbsIXXGSDAD+sEBlNNoS07OOnH9R1sEFKvsZ1AaxKUbPjA8qqzKFRL7aYu0/MRFmgDbY0AAAAASUVORK5CYII="]},
+"passenger-cap":{"p":[6,17,3,2,6,14],"fps":8,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFtJREFUeAGVkEEWACEIQtX735nZzasESlZZHzUyunDUKQsCO7YZsZx/VXghBgIzpIEpVwSCa1AGptNLPMoI041n3C1WuRLt9mpgH4cznPBmKtE9JyutxnY/TukDhw8VEko90coAAAAASUVORK5CYII=","iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFVJREFUeAGVkkEOwEAIAoX//5nemrZSdDmt2QESI6pLnxm/g4ET24x6vG+xslQHkjMgwJbDAn6xDLBtZ0rbfihx01qbmNK2hhgwGbBpiOfAk/TJYJsu92MOF1P+Z5wAAAAASUVORK5CYII=","iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFlJREFUeAGVkkESACAIAtX//5luTSWScspazGF0y8JTe1kQWLHJiOO8FaYFGwjM4AKmnDfgiw0B0wRDdWN33ZE294s1KVS3rgHEiMrwwu39Kd/otybSG6e0AOaGFg66lDnxAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFdJREFUeAGVkkESwCAIA4H//zm9dVqJK+YkuiEzQkaXljq3hYGJbUZ9zq8qWIoLyRkSYMvlAP6xBbBNL+o2fRBxp29tKuo2NVwnuDStF064tWQaL5+d+AMIZhEQWsbwqgAAAABJRU5ErkJggg=="]},
+"couple-kiss":{"p":[12,18,6,2,12,16],"fps":2,"frames":["iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAYAAABB7B6eAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHpJREFUeAG1VEkSwCAIC07//2U7PZaBsCg5qWAiCADDkMC+iS+zxQZFoP2Z7YeFYVRS1OKrRiCIH9UWEGfNzqjAJvt06iRJ3uY6qSLWFy0B/QepKB/UUKqgD+sWUVXAQqaKdkcgU/MCpwlPZ1GYyvFh5wlEOba63LzzAmiVEyTD2OTYAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAABgAAAASCAYAAABB7B6eAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAH1JREFUeAG1kzsOwCAMQx3U+185nTq0ysdOwROKwA+CAxyWEXs82Z/VX1rgzau6TwGdcSu1RbKf2iIDdyka8DWP1lWtBFQfSbfNSPOxl5qiyjC81IW5MfVKBSCl59HaaaYAIjEp8gmAybwhGcI/KYpA2A1olQG6HkdTHp65AV8hFiEV+MpoAAAAAElFTkSuQmCC"]},
+"heart":{"p":[4,3],"fps":6,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAgAAAAHCAYAAAA1WQxeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAChJREFUeAGtjTEKAAAIAvX/jy5oCrmhoVuEE1T6pCIHk9ydYSE93txpL3AFAASGU7wAAAAASUVORK5CYII=","iVBORw0KGgoAAAANSUhEUgAAAAgAAAAHCAYAAAA1WQxeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAC5JREFUeAGNjjsOAAAEQ1v3vzOLgZLwEoM0/QBPPG/8FGFgOGCJXHVK72Zu6FgEH74I//2oChMAAAAASUVORK5CYII=","iVBORw0KGgoAAAANSUhEUgAAAAgAAAAHCAYAAAA1WQxeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAACJJREFUeAGly8EJAAAMwkD3XzqdoKJ4LxEihXAfZTjg2d4B7BcF+6oIncYAAAAASUVORK5CYII="]},
+"courtesan":{"p":[6,17,3,1,5,15],"fps":3,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFZJREFUeAGVUlsOADAEQ3b/K3e/M1LVL7E+RrhV4Kn9f3RCbjlhSyiClHoGspvoCNVhNTQUk2jcwHrB3Cyn4W8wkZxQoGyp4xURnnpU0muN7ReULSXeBQvPFRK0nfAKAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFtJREFUeAGVUkkSACAIkqb/f5mulWLkqYklJRG5uJ1xg2jIJWfEZzmC49X5ICNMR7oOX0PTMRmFG7s7KCeBo0qBQsSqJZVO2VInaGv/h2TwmiHhapfkSjgpHbwFB+MWEMtBLx0AAAAASUVORK5CYII="]},
+"beer-man":{"p":[6,17,2,2,6,15],"fps":3,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFVJREFUeAGdkksOADAERJHe/8qaJt0o49O3EqYZFNEQDnKa1TkRhxqhGp0+GDm4GQRZI6QQ6xtL1cLLohrjwqAA6azV0GnpwC64fJ8G3NZ4hs5Pm/wG6XMNHMNAswcAAAAASUVORK5CYII=","iVBORw0KGgoAAAANSUhEUgAAAAwAAAARCAYAAADpPU2iAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFRJREFUeAGlkcENACAIA6n774wvjQKNNPZlyB2omIkBqTtj8IATN6wXVwWkQ+xUwXFCBacMBT6FcnzRzLuPXiIQCvKVWOTFbfFrDxTqCNYR2C9d9QlKFA0ZkK1+/gAAAABJRU5ErkJggg=="]},
+"granny-trolley":{"p":[9,17,2,1,8,16],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABIAAAARCAYAAADQWvz5AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAG1JREFUeAGtklkKACEMQxvvf+cOfghj6ZKqAaHKI92E+NJfDCGEwiTjUkAb7KYhnFAkeVcRXphMjQ7MGmXSCmBb8/hNTEVUMlRAwOGkIs9wma5zPGyNKrpa/TS2/wjm7sWuujOijaLt2XfI3gE+tLgTHlhd9bIAAAAASUVORK5CYII="]},
+"gopnik-duo":{"p":[13,18,3,7,20,11],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABoAAAASCAYAAABFGc6jAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAGtJREFUeAHtkrESwCAIQ4n//892cfBqSSJdHMwmvhwHIeLqaghJvZuczcMwVXkoY2ZmU8lmTQGmoGpHZrSz5oWHafrN72ZUnjZrxKSm+OQb+xxyLlDy7jFgqjs5Lby7utK63p0pMHGdvBUfDx73HBH2rqfWAAAAAElFTkSuQmCC"]},
+"worker":{"p":[7,19,2,2,8,17],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAAA8AAAATCAYAAABPwleqAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAGtJREFUeAGlklEKwDAIQ43s/lfOYLDRMRcjfV8tmMRaEV+4nBECCGFrgEYoDTI86DrSqLGTuSNGDGHoAZauNOsushB2bT4BR5HA4tx+lbskvO/5U2DhbthIbHWhkluDaduv6e+8mdWSqMQVnApdFRvvROJvAAAAAElFTkSuQmCC"]},
+"courier-pedal":{"p":[14,19,8,3,12,14],"fps":8,"frames":["iVBORw0KGgoAAAANSUhEUgAAABwAAAATCAYAAACDW21BAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKFJREFUeAG9Ve0KxDAIM8fe/5VzcHBj6/yIUpZfJY2xWruZvQzYHJz4TBNy6vWxfaAi2plQqvBwOA4Mx3dYtQWOpjUH3ZZK97QzYXWI8kDdlnrxrSeyo0LYPQEqcQU24hnwJ5Rn8W8bgn0L9CvnggFHew4HBV3mmxrQ0XjrrPrf3pFsYhUvazg8Cp9wSiHw18SK3oXc/0b8jYcQ1P1nph+CLwPMMgoFKGqYAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAABwAAAATCAYAAACDW21BAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAJ9JREFUeAG9VEkSwCAIC07//2V6aseFyFKnOYYYEFDgZwjq0IpPNaFWvRrOQSOikwlDN7wMTguG5Rl6bRFDk9qDbEtDczqZ0CvCLSjbUut86omcuKFgTCCe2IMmzivhX0SexdM2IXEQ/cyZUMKpEZs5pmO+1LA32Wms+OLfNkHBuhB9EnZm5gawhBLkvaVzlzLcf9gz22lpBZ/+SjgfwQ0eiDQFVERSNwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAABwAAAATCAYAAACDW21BAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAJ1JREFUeAG9VVsKwCAMa8fuf+UMBgq69Iksn2mbaNRN5Geo9IGOTtcQXa1LzgGZppOGqR3ehENDsH2GUSxKekr3oBpp6pxOGkaLCBdUjZTNl57IiR2qrAYaNUdAYR4GP5F5FiM2Nepi9O8cBQwO8r0cSPR5uq4ACMdmvd2/tdspKjEfYPHuMxa3FKNaObaonhHqmE5eE0PVf6b7IXgAoqQ7+cF8ozAAAAAASUVORK5CYII=","iVBORw0KGgoAAAANSUhEUgAAABwAAAATCAYAAACDW21BAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKFJREFUeAG9VQcKgDAMTKT///IJgtLWbKIBsVz2aEr0MzHVCRU7VYeo2jqojxAR6nQYynAIGAoGyz30ysKCTGoOsiUN9anToReEG1C2pJJ+6op0ZMi0OmBP2CMk9KHgD0WuxV02VvikyO/YepiMWX1l0neotVslu6+osH20/aXptLK/eMNgatHPfYKhI2LalPLH+BJRBMvoLzgHlLJvprkITvvFLRTzaPL5AAAAAElFTkSuQmCC"]},
+"dog-run":{"p":[10,12,4,5,11,5],"fps":10,"frames":["iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFdJREFUeAG1kkEOACEIAzvG/39592oUQjGxN0k7EkB6pE99hZlRGQrYkSEwIQ8WckjMmDC2Ghihjsg6bEHWx9S9cItOl+niZiNkjWMkIYwPSqB7h6v30A8mKxEQS2HWvgAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFBJREFUeAG1kUEKACEMAzOy//+yexWtNBWdmyEZCkqP6KoTblpWSGTLhqCEPFnoYVPGlDFlYIwqsLuwJBkfn87BDZ0rs48Lpd3IjqW2rOkyP5i3FQJtkBjbAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFRJREFUeAG1kjEOwDAIA31V//9lulYtSexI8QbYBwPSIZVytZlrZVjAfhkaE/JgLYeBGRPGpwdGKBGjCyPIu7i1L9ymcyXuoJQtm35EKf/F2hom0AepdRcBJpLMFwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAABQAAAAMCAYAAABiDJ37AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAFlJREFUeAG1klEOwCAIQ1uz+1+Z/S2LFikmvj+gbTACXCLQR3pGJSjCFg+FiPDCZA4TMc0wTj3SMHVgtmEr5F88OIdu09ky/bhhiKt6Owwxc89JEsifvJt9vEE5EwqygpqLAAAAAElFTkSuQmCC"]},
+"carpet-man":{"p":[15,19,12,3,9,16],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAAB8AAAATCAYAAABobNZCAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAI5JREFUeAHFlNEOgCAIRaH5/79Mq61mqOmF2zovWdo9DRoiP6ISwxg5kZeMlbUJjk7uw0EItpBnL3t0+QraLMgCLzO3Pr2FLOpRix8Ud6BmtSWzj9bROQVCMniP+ofXBlM0yoTkaIV6LWt6z5xwcF5kwtHIyjNDKiVXdz2AflhW2UMVYPZ8OEy+kFtw72YHMmoZIdUeT1cAAAAASUVORK5CYII="]},
+"newlyweds":{"p":[13,18,5,2,18,16],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABsAAAASCAYAAACq26WdAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAI1JREFUeAHNVEEOwCAMKvv/n7uTyeKk0Olh3DS0aENBcOR0xi4XZnHFt7lXeFCPwoKXrhhI0xCiJdBo0hk54v3rcowpzgzzSFOJ5eEHUDE1uhS81X0ysblxx+4lXOsPgNxZ4o5YJ0lWNRg1v0gQVEUm7ARxDbBt/Se6sRUVfyeI279XS30K1lLTwvhgnBvVeicX5E0uEAAAAABJRU5ErkJggg=="]},
+"accordionist":{"p":[11,19,7,1,9,18],"fps":5,"frames":["iVBORw0KGgoAAAANSUhEUgAAABYAAAATCAYAAACUef2IAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHhJREFUeAG1lEsSwCAIQ8H73zndOhQhKTUbP2OeDIhunBDW3hnaAwmU8i7TxAQiHYTqpSMI8NbHpgIm6lrxXITRnFVAPTGeRrQ3Wd4MSMaSVRVvjyaDv2CZOWqc48mrKP3XWloF03AFrLT/p4h34W/w+BPCYW7d/gNXghYjUkx8UwAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAABYAAAATCAYAAACUef2IAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHVJREFUeAG1lN0KQCEIg2fv/84eOBcRUrlVDqI/9yGVGTh5mFtmSAMmUMrboIlJRAp01UtnEOCpjz0Kh6iby9v6jQQo+pktQC0GCD0Cq0/GBrGfjbebKrx7y8647FWUlbQKpuEKWCn/o4xH+Wvw9SfkizGy9Q8piCkG4mf+VwAAAABJRU5ErkJggg=="]},
+"pigeon-takeoff":{"p":[7,13],"fps":9,"frames":["iVBORw0KGgoAAAANSUhEUgAAAA8AAAANCAYAAAB2HjRBAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAERJREFUeAHtkcEOADAEQ2v//892E8tq6r6ekD6aAL5GMtHnjFFgR3F0YQZanufGBDgzB8CMeMFd7BK8miaB+plY4qQObcOBDAapCaOtAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAA8AAAANCAYAAAB2HjRBAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAE1JREFUeAHNkTEOACAIA6n//7MumihSaJy8xMlcq2AW0+dJaUSUaMV9GgRRwkszCztkqcncIEFkC8KuAgTJFSsIIE/LRIn9f/LuvfghA2ayEwGaAj6XAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAA8AAAANCAYAAAB2HjRBAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAExJREFUeAG9kAsKACAIQ7X737kg+pGz1KBBoeibItFH5faq2M5NqLOJbFpB3gNYJDkNwlqjCorEaAIne0x4fFGD27U5XDxs4eGgwZsK3xAMCknTn4AAAAAASUVORK5CYII="]},
+"bag-carrier":{"p":[13,18,11,2,8,16],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABsAAAASCAYAAACq26WdAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAJNJREFUeAGtlEsSgDAIQ0mn978yjgtdMHwSa3a18AjSFqbLwxpGig4sCkmcZZowrH8tFuVKsPobsyI0Y5smqZMopTM/5ZzOzAgjr9Akofj+7HnDSzkrAcYEZU5uNSd10gmFOSYfdGBSJO6PnJUkfbl7znBOT6NkbIekcrhkoZajdtYd91G7gHx9llrO3dnkDCR4Ei6XuiIh6SaIQAAAAABJRU5ErkJggg=="]},
+"umbrella-person":{"p":[14,19,12,8,6,11],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABcAAAATCAYAAAB7u5a2AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHVJREFUeAG1k0ESwCAIA4nT/3/Z3jojbZC0aW6KLEE0QtNUDsMAgxqQHDIWDFDKHA0wxP2ZD1TgqpsqjhzEk4MGbJfXkpR4xDuxbheN+C7aze4TtSCMo8DlAuq1SGZUuPRaHAOlhZ1wi2asLvP60q/OnQO9xU4bXRoR9mCvPgAAAABJRU5ErkJggg=="]},
+"street-sweeper":{"p":[7,19,4,1,9,18],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABYAAAATCAYAAACUef2IAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAIhJREFUeAGtk0sSwCAIQ4n3vzNddYYyAok1m9YRX/wQWC0P/zBRIKBT7VZLqHWhlgZDNeiO112HD2vbHWMYt1IeL9e3u14CdJobwVko4LDGSGm3Hdxugem2O03eGPfT5MF+9HGE7ODvnJ+Akb601D6uzN3SOiXSjJwBV0ZeweJ4NUVMtGMKP+YP8/wfHAl8tuwAAAAASUVORK5CYII="]},
+"grim-reaper":{"p":[8,19,4,2,9,16],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABYAAAATCAYAAACUef2IAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAIxJREFUeAGlk1EOwCAIQ8Hs/ldm2YeL0Voq8rEFhUdFcbuzAGv+fR4xycX9f61ZDmW+Gy4KwZlSZW+rGCUqrXEFHHPwiTmBqrGGBDDFKFm27BkpObBdJ4pHUP+HWt1svX12gm3fK4opcAfOJq5c+QRUnrwrG8GVZyaBGaSD5PFuInSEM38BRxLsib/YC3zaIB3bpgkjAAAAAElFTkSuQmCC"]},
+"alien":{"p":[6,19,3,2,6,15],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAAAwAAAATCAYAAACk9eypAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAGpJREFUeAGNklESwEAEQ8P975zO9KNTK2F9YV8wbKAaoS2aM8CFjUv4E6WoEkOMU6A68aw4wY1NI4YYTUKqk2KkiHYuAVvGbckuIxe4idThYHL8C+gqDoUKTOGPAhvf/KWST+xm77DN+r4/4UUbE2XkPBgAAAAASUVORK5CYII="]},
+"ufo":{"p":[15,6,5,4,20,6],"fps":3,"frames":["iVBORw0KGgoAAAANSUhEUgAAAB4AAAAMCAYAAAB1Lg0yAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAGVJREFUeAHFUUEOwCAMAv//5+6yJYuztWRVuQlIqQKHQGgwFOUpgy24F2m/YPhuawmPi5bwPGGzTdj5U+bRoGrQO1hkvHWvaMQPc6XnKQTbu0UvJjmVpyds/2MsKEFZSJTghA9xAX7WFQ7iLdJQAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAAB4AAAAMCAYAAAB1Lg0yAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAGNJREFUeAHNkVEOwCAIQ1vvf+fua8myAUJk0fcHVCgCbIKoITT1qwxW8C6qLSF8t1VC4zISmrvZbBO+9CmxNagbeoEMoeCby+atvrXvaYTj6cITLebN+Igb4wcTLBcSJjjJh1yishUOhfWJkQAAAABJRU5ErkJggg=="]},
+"bus-costume":{"p":[15,19,5,1,21,15],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAAB8AAAATCAYAAABobNZCAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAJNJREFUeAG9lEsKwDAIRLX0/leeQiGQjxoN0dnVRF+VMUyjQHliK5AJ1pgDHEo8GgOt9ZbYQ3li4xvZcGk6ww9lwreqMpzE4ZdqJDYmwcVVuAHzwLP3ncnh9hsT6Gu1euiDvUpfOW93mBOdZ+1c5FTtudvtlk58oOZ4Ot/54NiYkbHfdH8YbmlZo0iSJgTuR+7++gCIJB8fzz0E+gAAAABJRU5ErkJggg=="]},
+"crt-carrier":{"p":[20,20,14,2,10,17],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABsAAAAUCAYAAAB8gkaAAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAIhJREFUeAG9lEkOgCAQBKcN//9ye1EyCVuzDHUwKCOF2ACLg66NfAkWZWESC2eA0rErGU4g9ToF+NVSGQfupWqBKDRF+tgdGC0rVihSxpuyHxQNWwsJrR6yqvDGPsuOZDFAfjjBcOk8JwOC7YIOrUA1g3biy9C55wmZPw+VCWzJllj5ZxTHKOpedroWKwVCoawAAAAASUVORK5CYII="]},
+"briefcase-man":{"p":[7,17,4,1,7,15],"fps":0,"frames":["iVBORw0KGgoAAAANSUhEUgAAABEAAAARCAYAAAA7bUf6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAGtJREFUeAG1kkEOACEIA8H4/y93b4YQKOWwPSmxI2jdaiHt3YhcAIygY1wuwOVO1uNkEAX81gkWZ5/OwgAFomQDE4SZYx2ToXtUFOvnV754gto1rnaEWJ9in2Fl/XR0E5K67YRCb0VWbo/QDx+QFh+Bh6s4AAAAAElFTkSuQmCC"]},
+"skeleton-run":{"p":[11,19,8,2,7,15],"fps":10,"frames":["iVBORw0KGgoAAAANSUhEUgAAABQAAAATCAYAAACQjC21AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAHdJREFUeAGtU0EOwCAIK2b//3J3WbY4AYvai4qlRQkGHfydzSO5QUEszG+owYJ9HnRwvELVWCc+4EauJDqg4sIknyhWTHyC0do5zMQMhU5nFdGJA8k/Hu9ydVIi8SMCW4IsxpfEZncuWUnoOFdCWJrVpjpP8L7mBmQYIf/4gsg9AAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAABQAAAATCAYAAACQjC21AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAG9JREFUeAGtk0kOwCAMA0PV/3/ZVW8QMHIWn6IIDwSMWbNGYC0UrwoE6W/+x2IapL43D2o/oXzXkUf5hYJXgm6qxOboV4B+TNy8KnAGZTkL0NcwskE02DO0FGwPy/opjI6cBdLeazVw28hU2Z9CfR9r2BgMVR48HgAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAABQAAAATCAYAAACQjC21AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAG9JREFUeAGtU0kSwCAIk/7/z+mlB2tDTZBcVLLAjBpDB5ZzMBEtCmGp/xoeItn/FwnaJ1Qb68IHOPBKoR/sumDD21OC7EE4qQMWHqafBma1ecWsbb9l96dk4SUzSK0cVuHKBigCjKYwB/bDVsNeGTdgMyD61HccVQAAAABJRU5ErkJggg==","iVBORw0KGgoAAAANSUhEUgAAABQAAAATCAYAAACQjC21AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAGpJREFUeAGtVFEWwCAI0t3/zux/EwONL/UFaVQRl5HGWihcVRCk/uM/4SFJ3BcLXO9QPmtn5CQ5Ygl0+ebalBrqyPiQaSMpisguK0ARUyPcHXDiui+FiY/I1ehjMaU2Fm3FJp9Dy9mYUuIFct8XDOGIsEAAAAAASUVORK5CYII="]}};
+const ready=[];
+for(const art of Object.values(sprites)){
+ art.frames=art.frames.map(bytes=>{
+  const img=new Image();
+  img.src='data:image/png;base64,'+bytes;
+  ready.push(img.decode());
+  return img;
+ });
+}
 const screenCanvas=document.querySelector('canvas'), nav=document.querySelector('nav');
 const source=document.createElement('canvas'), ctx=source.getContext('2d',{alpha:false});
 let gl=screenCanvas.getContext('webgl',{antialias:false,alpha:false,depth:false});
@@ -317,11 +119,9 @@ function label(str,x,y,s){
  ctx.textAlign='center';
  ctx.fillText(str,x,y+s*3.45);
 }
-function sprite(key,x,y,s=1){
- x=Math.round(x);y=Math.round(y);
- sprites[key].forEach((row,j)=>{
-  for(let i=0;i<row.length;i++)if(row[i]==='#')ctx.fillRect(x+i*s,y+j*s,s,s);
- });
+function sprite(key,x,y,t=clock){
+ const {frames,p,fps}=sprites[key];
+ ctx.drawImage(frames[Math.floor(t*fps)%frames.length],Math.round(x)-p[0],Math.round(y)-p[1]);
 }
 let W,H,ground,busX,scale;
 function resize(){
@@ -330,6 +130,7 @@ function resize(){
  H=Math.round(W/ratio);ground=Math.round(H*.75);busX=Math.round(W*.17);
  scale=Math.max(2,Math.min(5,Math.ceil(innerWidth/W*1.5)));
  source.width=W*scale;source.height=H*scale;
+ ctx.imageSmoothingEnabled=false;
  ctx.setTransform(scale,0,0,scale,0,0);
  const density=Math.min(devicePixelRatio,1.5,2200/innerWidth);
  screenCanvas.width=Math.round(innerWidth*density);screenCanvas.height=Math.round(innerHeight*density);
@@ -341,7 +142,8 @@ const score=()=>Math.floor(distance/6);
 function change(next){state=next;age=0;nav.hidden=state==='intro'}
 function start(){
  distance=height=velocity=queue=0;
- objects=[{kind:'granny',x:W+20}];change('run');
+ deck=[];count=0;
+ objects=[{kind:'couple-kiss',x:W+20,lift:0}];change('run');
 }
 function action(){
  if(state==='intro'){start();return}
@@ -359,7 +161,27 @@ addEventListener('keydown',e=>{
 });
 screenCanvas.addEventListener('pointerdown',action);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')change('pause')});
-const bounds={granny:[4,3,8,21],police:[4,2,9,22],worker:[3,1,10,23],drone:[5,3,22,8]};
+const regular=['granny','police','worker','courtesan','beer-man','granny-trolley','gopnik-duo','courier-pedal','dog-run','carpet-man','newlyweds','accordionist','bag-carrier','umbrella-person','street-sweeper','couple-kiss'];
+const rare=['grim-reaper','alien','ufo','bus-costume','crt-carrier','briefcase-man','skeleton-run'];
+let deck=[],special=[],count=0;
+function deal(pool,stack){
+ if(!stack.length)stack.push(...pool);
+ return stack.splice(Math.floor(Math.random()*stack.length),1)[0];
+}
+function spawn(x){
+ count++;
+ const kind=count%9===0?deal(rare,special):count%4===0?'drone':deal(regular,deck);
+ const flying=kind==='drone'||kind==='ufo';
+ const high=flying&&Math.random()<.56;
+ objects.push({kind,x,high,lift:flying?(high?48:15):0,decor:count%5===2?'bird':count%5===4?'stop':null});
+}
+function hits(o){
+ const [ax,ay,x,y,w,h]=sprites[o.kind].p;
+ const [bx,by,u,v,bw,bh]=sprites['bus-run'].p;
+ const left=o.x-ax+x,top=y-ay-o.lift;
+ const busLeft=busX-bx+u,busTop=v-by-height;
+ return left<busLeft+bw&&left+w>busLeft&&top<busTop+bh&&top+h>busTop;
+}
 function update(dt){
  age+=dt;
  if(state==='intro'){if(age>=5.45)start();return}
@@ -368,41 +190,37 @@ function update(dt){
  queue-=dt;
  velocity-=620*dt;height=Math.max(0,height+velocity*dt);
  if(!height)velocity=0;
- const speed=Math.min(224,130+distance*.009);
+ const speed=Math.min(224,146+distance*.009);
  distance+=speed*dt;
  for(const o of objects){
   o.x-=speed*dt;
-  const air=o.kind==='drone';
-  o.left=o.x-(air?16:8);o.top=air?-(o.high?48:16)-6:-24;
-  const [x,y,w,h]=bounds[o.kind];
-  if(o.left+x<busX+22&&o.left+x+w>busX-22&&o.top+y< -height-1&&o.top+y+h> -height-18){
+  if(hits(o)){
    best=Math.max(best,score());try{localStorage.busRecord=best}catch{}
    change('over');return;
   }
  }
- objects=objects.filter(o=>o.x> -42);
+ objects=objects.filter(o=>o.x> -150);
  const last=objects.at(-1);
- if(!last||last.x<W+32){
-  const kind=['police','worker','granny','drone','drone'][Math.floor(Math.random()*5)];
-  objects.push({kind,x:Math.max(W+33,(last?.x||0)+speed*(1.25+Math.random()*.54)),high:kind==='drone'&&Math.random()<.6});
- }
+ if(!last||last.x<W+34)spawn(Math.max(W+35,(last?.x||0)+speed*(1.24+Math.random()*.45)));
 }
-
 function intro(){
  const size=Math.min(W/99,H/49);
  if(age<2.1){label(age<1.1?'PASSENGERS':'ПАССАЖИРЫ',W/2,H/2,size);return}
  const t=age-2.1;
- label('LOADING... ',W/2,H*.36,size);
- const s=Math.min(W/202,H/133);
- ctx.save();ctx.translate(W/2,H*.73);ctx.scale(s,s);
- sprite('stop',36,-26);sprite(t<3.08?'open':'bus',-24,-20);
- ['bag','cap','granny'].forEach((key,i)=>{
-  const p=Math.min(1,(t*39)/(55+i*23));
-  if(p===1)return;
-  const x=8-(1-p)*(55+i*23);
-  ctx.save();ctx.translate(x,-Math.abs(Math.sin(t*13+i))*1.4);
-  const step=Math.max(0,(x+5)/13);
-  ctx.scale(.68-step*.38,.68-step*.38);sprite(key,-8,-24-Math.round(step*13));ctx.restore();
+ label('LOADING...',W/2,H*.36,size);
+ const s=Math.max(1,Math.floor(Math.min(W/174,H/104)*scale)/scale);
+ ctx.save();ctx.translate(Math.round(W/2),Math.round(H*.73));ctx.scale(s,s);
+ sprite('bus-stop',44,0);
+ sprite(t<3.08?'bus-door-open':'bus-run',0,0,0);
+ ['passenger-backpack','passenger-cap','passenger-backpack'].forEach((key,i)=>{
+  const x=Math.round(-38-i*21+t*32);
+  if(x>18)return;
+  const step=Math.max(0,x-6);
+  ctx.save();
+  ctx.beginPath();ctx.rect(-100,-26,118,26);ctx.clip();
+  ctx.globalAlpha=Math.min(1,(19-x)/6);
+  sprite(key,x,-Math.round(step*.36),t+i*.15);
+  ctx.restore();
  });
  ctx.restore();
 }
@@ -414,19 +232,26 @@ function draw(){
  const num=n=>String(n).padStart(6,'0');
  label(num(score()),W*.855,H*.43,small*1.48);
  if(best)label('HI '+num(best),W*.855,H*.43-13*small,small*.8);
- for(let x=-Math.round(distance%32);x<W;x+=32)sprite('road',x,ground);
- const stopX=W+255-(distance%(W+550));
- if(stopX<W+50&&stopX>0&&!objects.some(o=>Math.abs(o.x-stopX)<62)){
-  ctx.globalAlpha=.37;sprite('stop',stopX,ground-26);
-  sprite('cap',stopX-18,ground-24);sprite('bag',stopX-32,ground-24);ctx.globalAlpha=1;
- }
+ for(let x=-Math.round(distance%32);x<W;x+=32)sprite('road-tile',x,ground);
  for(const o of objects){
-  if(o.left===undefined||o.left>W+4)continue;
-  sprite(o.kind==='drone'&&Math.floor(clock*9)%2?'flap':o.kind,o.left,ground+o.top);
+  if(o.x>W+35)continue;
+  if(o.decor==='stop'){
+   ctx.globalAlpha=.34;
+   sprite('bus-stop',o.x+105,ground);
+   sprite('passenger-cap',o.x+90,ground,0);
+   sprite('passenger-backpack',o.x+76,ground,0);
+   ctx.globalAlpha=1;
+  }
+  if(o.decor==='bird'){
+   const x=o.x+86,flight=Math.max(0,busX+110-x);
+   sprite('pigeon-takeoff',x+flight*.38,ground-flight*.58,Math.min(.26,flight/160));
+  }
+  sprite(o.kind,o.x,ground-o.lift);
+  if(o.kind==='couple-kiss')sprite('heart',o.x,ground-24);
  }
- const y=ground-20-Math.round(height);
- sprite('bus',busX-24,y);
- for(let i=0;i<3;i++)ctx.fillRect(busX-29-i*4-Math.floor((distance/4+i*2)%5),y+6+i*4,3+i,1);
+ const y=ground-26-Math.round(height);
+ sprite('bus-run',busX,ground-height);
+ for(let i=0;i<3;i++)ctx.fillRect(busX-35-i*4-Math.floor((distance/4+i*2)%5),y+8+i*5,3+i,1);
  if(state==='over'||state==='pause'){
   label(state==='over'?'END OF LINE':'PAUSED',W/2,H*.32,small*2.6);
   label(state==='over'?'SPACE / TAP TO RESTART':'SPACE / TAP TO RESUME',W/2,H*.43,small*.94);
@@ -441,6 +266,6 @@ function tick(now){
  while(dt>0){const step=Math.min(dt,1/120);update(step);dt-=step}
  draw();present(clock);requestAnimationFrame(tick);
 }
-led.finally(()=>requestAnimationFrame(tick));
+Promise.all([...ready,led]).then(()=>requestAnimationFrame(tick));
 </script>
 </html>
