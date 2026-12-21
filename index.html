@@ -124,10 +124,30 @@ function original(key,x,y,t=clock){
  const {frames,p,fps}=sprites[key];
  ctx.drawImage(frames[Math.floor(t*fps)%frames.length],Math.round(x)-p[0],Math.round(y)-p[1]);
 }
-const [people,alternate,vehicles,skyline]=atlasData.map(bytes=>{
+const paper='#fffef5';
+// Apply the screen's paper colour once to each monochrome sprite sheet.
+// Keep opaque highlights so that overlapping passengers hide the bus behind them.
+function paperAtlas(img){
+ const sheet=document.createElement('canvas');
+ sheet.width=img.naturalWidth;sheet.height=img.naturalHeight;
+ const pen=sheet.getContext('2d');
+ pen.drawImage(img,0,0);
+ const pixels=pen.getImageData(0,0,sheet.width,sheet.height);
+ const rgb=[1,3,5].map(i=>parseInt(paper.slice(i,i+2),16));
+ const data=pixels.data;
+ for(let i=0;i<data.length;i+=4){
+  const tone=data[i]>=250?1:data[i]/255;
+  for(let c=0;c<3;c++)data[i+c]=Math.round(rgb[c]*tone);
+ }
+ pen.putImageData(pixels,0,0);
+ return sheet;
+}
+let people,alternate,vehicles;
+ready.push(Promise.all(atlasData.slice(0,3).map(async bytes=>{
  const img=new Image();img.src='data:image/png;base64,'+bytes;
- ready.push(img.decode());return img;
-});
+ await img.decode();
+ return paperAtlas(img);
+})).then(sheets=>{[people,alternate,vehicles]=sheets}));
 const sizes=[17,20,20,19,18,17,13,19,11,20,20,19,19,22,19,20,22,18,19,20,19,19,17,17,13];
 const rates=[2,1,1,2,.9,3,1,6,8,3,1,4,3,2,2,1.4,2,3,4,3,3,7,6,6,4];
 const profile=Object.fromEntries(Object.keys(portraits).map((k,i)=>[k,[sizes[i],rates[i]]]));
@@ -153,7 +173,7 @@ function bus(x,y,t,opening=0,parked=false){
  }
 }
 function sprite(key,x,y,t=clock){
- if(people.naturalWidth===0)return original(key,x,y,t);
+ if(!people)return original(key,x,y,t);
  x=Math.round(x*scale)/scale;y=Math.round(y*scale)/scale;
  if(key==='bus-run')return bus(x,y,t);
  if(key==='bus-stop')return stamp(vehicles,props.stop,x,y,11,24);
@@ -181,14 +201,10 @@ function sprite(key,x,y,t=clock){
  if(key==='dog-run'||key==='skeleton-run'||key.startsWith('passenger-'))y-=Math.abs(Math.sin(t*fps*Math.PI))*.85;
  stamp(second?alternate:people,rect,x,y,w,h);
  if(key==='ufo'){
-  ctx.save();ctx.fillStyle='#fff';ctx.fillRect(x-7+7*(Math.floor(t*7)%3),y-4,2,1);ctx.restore();
+  ctx.save();ctx.fillStyle=paper;ctx.fillRect(x-7+7*(Math.floor(t*7)%3),y-4,2,1);ctx.restore();
  }
 }
 function street(){
- const width=514;
- ctx.save();ctx.globalAlpha=.22;
- for(let x=-distance*.16%width;x<W;x+=width)ctx.drawImage(skyline,x,ground-47,width,47);
- ctx.restore();
  ctx.fillRect(0,ground,W,1);
  for(let x=-(distance%46);x<W;x+=46){
   ctx.fillRect(x+6,ground+3,11,.65);ctx.fillRect(x+24,ground+1.8,2,.5);
@@ -353,7 +369,7 @@ function intro(){
  loading(t);
 }
 function draw(){
- ctx.fillStyle='#fffef5';ctx.fillRect(0,0,W,H);ctx.fillStyle='#090809';
+ ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);ctx.fillStyle='#090809';
  if(castMode){cast();return}
  if(state==='intro'){intro();return}
  const small=Math.min(W/325,H/178);
