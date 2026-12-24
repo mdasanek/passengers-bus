@@ -391,8 +391,9 @@ function update(dt){
    const target=targets[o.kind];
    if(target){
     o.hit=true;
+    o.hitAt=clock;
     tally[o.kind]+=target.value;
-    lastHit={kind:o.kind,time:clock};
+    lastHit={kind:o.kind,time:clock,delay:Math.max(.04,(o.x-busX+18)/speed)};
     continue;
    }
    best=Math.max(best,score());try{localStorage.busRecord=best}catch{}
@@ -416,6 +417,59 @@ function intro(){
  label('LOADING...',W/2,H*.36,size);
  loading(t);
 }
+// Draw the contact, suspension and debris on the game clock only.
+// The visual kick never changes the collision box or jump controls.
+function contact(o){
+ const t=clock-o.hitAt;
+ if(t>.48)return;
+ const p=Math.min(1,t/.115);
+ ctx.save();
+ ctx.translate(o.x+10*Math.sin(p*Math.PI),ground);
+ ctx.globalAlpha=Math.min(1,(.48-t)/.18);
+ ctx.scale(1+.55*p,1-.89*p*p);
+ sprite(o.kind,0,0,o.hitAt);
+ ctx.restore();
+}
+function drive(){
+ const t=lastHit?clock-lastHit.time:1;
+ const bump=start=>{
+  const p=(t-start)/.15;
+  return p>0&&p<1?Math.sin(p*Math.PI):0;
+ };
+ const front=bump(.02),rear=bump(lastHit?lastHit.delay:.26);
+ ctx.save();
+ ctx.translate(busX,ground-height-1.8*(front+rear));
+ ctx.rotate((rear-front)*.071);
+ sprite('bus-run',0,0);
+ ctx.restore();
+}
+function impact(){
+ if(!lastHit)return;
+ const t=clock-lastHit.time;
+ if(t>.65)return;
+ ctx.save();
+ for(const [delay,x,dir] of [[0,30,1],[lastHit.delay,-19,-1]]){
+  const a=t-delay;
+  if(a<0||a>.32)continue;
+  ctx.globalAlpha=1-(a/.32)**2;
+  for(let i=0;i<10;i++){
+   const vx=14+(i*41)%85,vy=42+(i*23)%76;
+   const h=vy*a-344*a*a;
+   if(h<0)continue;
+   const size=1+(i%3)*.6;
+   ctx.fillRect(Math.round(busX+x+dir*vx*a),Math.round(ground-h-1),size,size);
+  }
+ }
+ if(t<.6){
+  const p=t/.6;
+  ctx.globalAlpha=1-p*p;
+  ctx.translate(busX+36+16*p,ground-16-90*p+74*p*p);
+  ctx.rotate(.8*Math.sin(5*p));
+  const icon=targets[lastHit.kind].icon;
+  icon.forEach((row,j)=>{for(let k=0;k<12;k++)if(row&(1<<(11-k)))ctx.fillRect(k-6,j-5,1,1)});
+ }
+ ctx.restore();
+}
 function draw(){
  ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);ctx.fillStyle='#090809';
  if(castMode){cast();return}
@@ -437,12 +491,13 @@ function draw(){
    const x=o.x+86,flight=Math.max(0,busX+110-x);
    sprite('pigeon-takeoff',x+flight*.38,ground-flight*.58,flight/160);
   }
-  if(o.hit)continue;
+  if(o.hit){contact(o);continue;}
   sprite(o.kind,o.x,ground-o.lift);
   if(o.kind==='couple-kiss')sprite('heart',o.x,ground-26);
  }
  const y=ground-26-Math.round(height);
- sprite('bus-run',busX,ground-height);
+ drive();
+ impact();
  for(let i=0;i<3;i++)ctx.fillRect(busX-35-i*4-Math.floor((distance/4+i*2)%5),y+8+i*5,3+i,1);
  if(lastHit&&clock-lastHit.time<.55){
   const p=(clock-lastHit.time)/.55;
