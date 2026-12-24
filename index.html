@@ -392,7 +392,8 @@ function update(dt){
  queue-=dt;
  velocity-=620*dt;height=Math.max(0,height+velocity*dt);
  if(!height)velocity=0;
- const speed=Math.min(224,146+distance*.009);
+ const progress=Math.min(1,distance*.012/92);
+ const speed=146+92*progress;
  distance+=speed*dt;
  for(const o of objects){
   o.x-=speed*dt;
@@ -411,7 +412,11 @@ function update(dt){
  }
  objects=objects.filter(o=>o.x> -150);
  const last=objects.at(-1);
- if(!last||last.x<W+34)spawn(Math.max(W+35,(last?.x||0)+speed*(1.24+Math.random()*.45)));
+ if(!last||last.x<W+34){
+  // A jump takes ~0.80 s. Leave room to land even at full speed.
+  const gap=1.24-.14*progress+Math.random()*(.45-.07*progress);
+  spawn(Math.max(W+35,(last?.x||0)+speed*gap));
+ }
 }
 function intro(){
  const size=Math.min(W/99,H/49);
