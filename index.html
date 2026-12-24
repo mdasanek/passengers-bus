@@ -8,12 +8,12 @@
 *{margin:0}body{background:black;overflow:hidden;touch-action:none;user-select:none}
 canvas{width:100%;height:100%;position:fixed;inset:0;image-rendering:pixelated}
 nav{position:fixed;inset:4% 12.5% auto;height:10%;display:flex;justify-content:space-evenly}
-nav[hidden]{display:none}a{width:33.33%;color:transparent;text-align:center}
+nav[hidden]{display:none}nav{pointer-events:none}a{pointer-events:auto;width:33.33%;color:transparent;text-align:center}
 a:focus-visible{outline:2px dotted black}
 .fallback:after{content:"";position:fixed;inset:0;background:repeating-linear-gradient(#0001 0 1px,transparent 1px 3px),radial-gradient(ellipse 68% 74%,transparent 67%,black 100%);pointer-events:none}
 </style>
 <canvas aria-label="Bus Run. Space or tap to jump. Stay low under high drones. P pauses, R restarts."></canvas>
-<nav hidden><a href="/passengers/">Passengers</a><a href="https://www.behance.net/passengers_studio" target="_blank" rel="noopener">Behance</a><a href="https://t.me/mdasanek" target="_blank" rel="noopener">Telegram</a></nav>
+<nav hidden><span style="width:33.33%" aria-hidden="true"></span><a href="https://www.behance.net/passengers_studio" target="_blank" rel="noopener">Behance</a><a href="https://t.me/mdasanek" target="_blank" rel="noopener">Telegram</a></nav>
 <script src="./route77.js"></script>
 <script>
 'use strict';
@@ -147,7 +147,7 @@ ready.push(Promise.all(atlasData.slice(0,3).map(async bytes=>{
  const img=new Image();img.src='data:image/png;base64,'+bytes;
  await img.decode();
  return paperAtlas(img);
-})).then(sheets=>{[people,alternate,vehicles]=sheets}));
+})).then(sheets=>{[people,alternate,vehicles]=sheets;routeSign()}));
 const sizes=[17,20,20,19,18,17,13,19,11,20,20,19,19,22,19,20,22,18,19,20,19,19,17,17,13];
 const rates=[2,1,1,2,.9,3,1,6,8,3,1,4,3,2,2,1.4,2,3,4,3,3,7,6,6,4];
 const profile=Object.fromEntries(Object.keys(portraits).map((k,i)=>[k,[sizes[i],rates[i]]]));
@@ -278,7 +278,48 @@ let state='intro',age=0,clock=0,distance=0,height=0,velocity=0,queue=0,objects=[
 try{best=Number(localStorage.busRecord)||0}catch{}
 const score=()=>Math.floor(distance/6);
 function change(next){state=next;age=0;nav.hidden=state==='intro'}
+// Values count people. Each obstacle can score only once.
+const targets={
+ 'couple-kiss':{value:2,icon:[1728,4064,4064,2011,959,319,30,12]},
+ 'grim-reaper':{value:1,icon:[504,1020,2046,1638,1638,2046,924,504,360,360]},
+ 'gopnik-duo':{value:2,icon:[0,496,888,1788,1788,2044,4094,127,15,0]},
+ 'police':{value:1,icon:[96,2046,1950,1542,1806,1638,2046,1020,504,240,96]}
+};
+const tally={};
+let lastHit=null;
+function scoreboard(){
+ const unit=Math.min(W/305,H/179);
+ const y=H*.862, items=Object.entries(targets);
+ const total=Object.values(tally).reduce((sum,v)=>sum+v,0);
+ ctx.save();ctx.translate(W/2,y);ctx.scale(unit,unit);
+ for(let i=0;i<items.length;i++){
+  const [kind,{icon}]=items[i],x=-109+i*36;
+  const pulse=lastHit?.kind===kind?Math.max(0,1-(clock-lastHit.time)/.38):0;
+  ctx.save();ctx.translate(x,-pulse*2);ctx.scale(1+pulse*.2,1+pulse*.2);
+  icon.forEach((row,j)=>{for(let k=0;k<12;k++)if(row&(1<<(11-k)))ctx.fillRect(k-6,j-5.5,1,1)});
+  ctx.restore();
+  const n=String(tally[kind]);
+  label(n,x+9+n.length*2.8,0,Math.min(1,3/n.length));
+ }
+ ctx.fillRect(25,-5,.6,10);
+ label('ALL '+total,49,0,.86);
+ ctx.fillRect(73,-5,.6,10);
+ label(String(score()).padStart(6,'0'),98,0,1.05);
+ ctx.restore();
+ if(best)label('HI '+String(best).padStart(6,'0'),W/2,H*.924,unit*.79);
+}
+function routeSign(){
+ const pen=vehicles.getContext('2d');
+ pen.fillStyle=paper;pen.fillRect(211,17,17,10);
+ pen.fillStyle='#090809';
+ const digits=[[31,31,3,7,14,28,31,31],[31,31,3,6,6,12,12,12]];
+ digits.forEach((digit,i)=>digit.forEach((row,j)=>{
+  for(let k=0;k<5;k++)if(row&(16>>k))pen.fillRect(213+i*7+k,18+j,1,1);
+ }));
+}
 function start(){
+ for(const k of Object.keys(targets))tally[k]=0;
+ lastHit=null;
  distance=height=velocity=queue=0;
  deck=[];count=0;
  objects=[{kind:'couple-kiss',x:W+20,lift:0}];change('run');
@@ -346,7 +387,14 @@ function update(dt){
  distance+=speed*dt;
  for(const o of objects){
   o.x-=speed*dt;
-  if(hits(o)){
+  if(!o.hit&&hits(o)){
+   const target=targets[o.kind];
+   if(target){
+    o.hit=true;
+    tally[o.kind]+=target.value;
+    lastHit={kind:o.kind,time:clock};
+    continue;
+   }
    best=Math.max(best,score());try{localStorage.busRecord=best}catch{}
    change('over');return;
   }
@@ -374,9 +422,7 @@ function draw(){
  if(state==='intro'){intro();return}
  const small=Math.min(W/325,H/178);
  ['PASSENGERS','BEHANCE','TELEGRAM'].forEach((word,i)=>label(word,W*(1+i)/4,H*.085,small));
- const num=n=>String(n).padStart(6,'0');
- label(num(score()),W*.855,H*.43,small*1.48);
- if(best)label('HI '+num(best),W*.855,H*.43-13*small,small*.8);
+ scoreboard();
  street();
  for(const o of objects){
   if(o.x>W+35)continue;
@@ -391,17 +437,26 @@ function draw(){
    const x=o.x+86,flight=Math.max(0,busX+110-x);
    sprite('pigeon-takeoff',x+flight*.38,ground-flight*.58,flight/160);
   }
+  if(o.hit)continue;
   sprite(o.kind,o.x,ground-o.lift);
   if(o.kind==='couple-kiss')sprite('heart',o.x,ground-26);
  }
  const y=ground-26-Math.round(height);
  sprite('bus-run',busX,ground-height);
  for(let i=0;i<3;i++)ctx.fillRect(busX-35-i*4-Math.floor((distance/4+i*2)%5),y+8+i*5,3+i,1);
+ if(lastHit&&clock-lastHit.time<.55){
+  const p=(clock-lastHit.time)/.55;
+  ctx.save();ctx.globalAlpha=1-p*p;
+  label(String(targets[lastHit.kind].value),busX+19,ground-31-15*p,1.25);
+  ctx.fillRect(busX+9,ground-31-15*p,6,1);
+  ctx.fillRect(busX+11.5,ground-33.5-15*p,1,6);
+  ctx.restore();
+ }
  if(state==='over'||state==='pause'){
   label(state==='over'?'END OF LINE':'PAUSED',W/2,H*.32,small*2.6);
   label(state==='over'?'SPACE / TAP TO RESTART':'SPACE / TAP TO RESUME',W/2,H*.43,small*.94);
  }else if(distance<430){
-  label('SPACE / TAP TO JUMP',W/2,H*.87,small);
+  label('SPACE / TAP TO JUMP',W/2,H*.54,small);
  }
 }
 let prev=0;
